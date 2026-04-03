@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | Aura Jewelry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: { light: '#fdfbf7', pastel: '#fce4ec', gold: '#d4af37', beige: '#f5f5dc', dark: '#1a1a1a' } } } } }
+    </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{url_for('static',filename='assets/css/style.css')}}">
+</head>
+<body class="bg-brand-light dark:bg-brand-dark text-gray-800 dark:text-gray-200 transition-colors duration-300">
+    
+    <!-- Navbar (Compact) -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="{{ url_for('index') }}" class="font-serif text-3xl font-bold">Aura<span class="text-brand-gold">.</span></a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="{{ url_for('index') }}" class="hover:text-brand-gold transition">Home</a>
+                    <a href="{{ url_for('shop') }}" class="hover:text-brand-gold transition">Shop</a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <button id="theme-toggle" class="hover:text-brand-gold"><i class="fas fa-moon"></i></button>
+                    <a href="{{ url_for('cart') }}" class="text-brand-gold text-xl relative">
+                        <i class="fas fa-shopping-bag"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="font-serif text-4xl font-bold mb-10 border-b border-gray-200 dark:border-gray-800 pb-4">Shopping Cart</h1>
+
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Cart Items -->
+                <div class="lg:w-2/3" data-aos="fade-right">
+                    <div class="bg-white dark:bg-gray-900 rounded-xl p-6 soft-shadow mb-6 flex flex-col sm:flex-row items-center gap-6 relative">
+                        <button class="absolute top-4 right-4 text-gray-400 hover:text-red-500"><i class="fas fa-times"></i></button>
+                        <img src="{{ url_for('static', filename='assets/images/hero_banner.png') }}" alt="Ring" class="w-24 h-24 object-cover rounded-lg">
+                        <div class="flex-1 text-center sm:text-left">
+                            <h3 class="font-serif text-xl font-bold hover:text-brand-gold cursor-pointer">Aurora Diamond Ring</h3>
+                            <p class="text-gray-500 text-sm mt-1">Size: US 6</p>
+                        </div>
+                        <div class="flex items-center border border-gray-200 dark:border-gray-700 rounded-lg">
+                            <button class="px-3 py-1 hover:text-brand-gold">-</button>
+                            <span class="px-3">1</span>
+                            <button class="px-3 py-1 hover:text-brand-gold">+</button>
+                        </div>
+                        <div class="text-xl font-medium">$1,299</div>
+                    </div>
+
+                    <!-- Add a second item to look nice -->
+                    <div class="bg-white dark:bg-gray-900 rounded-xl p-6 soft-shadow flex flex-col sm:flex-row items-center gap-6 relative">
+                        <button class="absolute top-4 right-4 text-gray-400 hover:text-red-500"><i class="fas fa-times"></i></button>
+                        <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?ixlib=rb-4.0.3&w=200&q=80" alt="Necklace" class="w-24 h-24 object-cover rounded-lg">
+                        <div class="flex-1 text-center sm:text-left">
+                            <h3 class="font-serif text-xl font-bold hover:text-brand-gold cursor-pointer">Classic Pearl Pendant</h3>
+                            <p class="text-gray-500 text-sm mt-1">Chain: Gold 18k</p>
+                        </div>
+                        <div class="flex items-center border border-gray-200 dark:border-gray-700 rounded-lg">
+                            <button class="px-3 py-1 hover:text-brand-gold">-</button>
+                            <span class="px-3">1</span>
+                            <button class="px-3 py-1 hover:text-brand-gold">+</button>
+                        </div>
+                        <div class="text-xl font-medium">$450</div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="lg:w-1/3" data-aos="fade-left">
+                    <div class="glass p-8 rounded-xl soft-shadow sticky top-24">
+                        <h3 class="font-serif text-2xl font-bold mb-6">Order Summary</h3>
+                        
+                        <div class="flex justify-between mb-4 text-gray-600 dark:text-gray-400">
+                            <span>Subtotal</span>
+                            <span>$1,749.00</span>
+                        </div>
+                        <div class="flex justify-between mb-4 text-gray-600 dark:text-gray-400">
+                            <span>Shipping</span>
+                            <span class="text-green-500">Free</span>
+                        </div>
+                        <div class="flex justify-between mb-6 pb-6 border-b border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400">
+                            <span>Taxes</span>
+                            <span>Calculated at checkout</span>
+                        </div>
+                        
+                        <div class="flex justify-between mb-8 text-xl font-bold">
+                            <span>Total</span>
+                            <span class="text-brand-gold">$1,749.00</span>
+                        </div>
+
+                        <button class="w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 py-4 rounded font-medium hover:bg-brand-gold dark:hover:bg-brand-gold hover:text-white transition shadow-lg flex items-center justify-center">
+                            Proceed to Checkout <i class="fas fa-lock ml-2 text-sm"></i>
+                        </button>
+
+                        <div class="mt-6 flex justify-center space-x-3 grayscale opacity-60">
+                            <i class="fab fa-cc-visa text-2xl"></i>
+                            <i class="fab fa-cc-mastercard text-2xl"></i>
+                            <i class="fab fa-cc-paypal text-2xl"></i>
+                            <i class="fab fa-cc-amex text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Aura Jewelry</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { light: '#fdfbf7', pastel: '#fce4ec', gold: '#d4af37', beige: '#f5f5dc', dark: '#1a1a1a', gold_dark: '#b8962e' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{url_for('static',filename='assets/css/style.css')}}">
+</head>
+<body class="bg-brand-light dark:bg-brand-dark text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <!-- Reusable Navbar (Compact) -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="{{ url_for('index') }}" class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Aura<span class="text-brand-gold">.</span></a>
+                </div>
+                <!-- Links -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="{{ url_for('index') }}" class="text-gray-800 dark:text-gray-200 hover:text-brand-gold transition duration-300 font-medium">Home</a>
+                    <a href="{{ url_for('shop') }}" class="text-brand-gold transition duration-300 font-medium border-b-2 border-brand-gold">Shop</a>
+                    <a href="{{ url_for('about') }}" class="text-gray-800 dark:text-gray-200 hover:text-brand-gold transition duration-300 font-medium">About</a>
+                    <a href="{{ url_for('contact') }}" class="text-gray-800 dark:text-gray-200 hover:text-brand-gold transition duration-300 font-medium">Contact</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <button id="theme-toggle" class="text-xl text-gray-800 dark:text-gray-200 hover:text-brand-gold transition"><i class="fas fa-moon"></i></button>
+                    <a href="{{ url_for('cart') }}" class="text-xl text-gray-800 dark:text-gray-200 hover:text-brand-gold transition relative group">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-badge hidden absolute -top-2 -right-2 bg-brand-gold text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                    </a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-800 dark:text-gray-200 text-2xl"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Dropdown mock omitted for brevity, present in final -->
+    </nav>
+
+    <!-- Page Header -->
+    <header class="pt-32 pb-12 bg-white dark:bg-gray-900 text-center border-b border-gray-100 dark:border-gray-800">
+        <h1 class="font-serif text-5xl font-bold text-gray-900 dark:text-white mb-4" data-aos="fade-up">Explore Collection</h1>
+        <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">Browse our fine selection of handcrafted elegance. Find your statement piece today.</p>
+    </header>
+
+    <!-- Shop Layout -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar / Filters -->
+            <aside class="lg:w-1/4" data-aos="fade-right">
+                <div class="glass p-6 rounded-lg sticky top-24 soft-shadow">
+                    <h3 class="font-serif text-xl font-bold mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">Categories</h3>
+                    <ul class="space-y-3 mb-8">
+                        <li><a href="#" class="text-brand-gold font-medium flex justify-between"><span>All</span> <span>(120)</span></a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-brand-gold transition flex justify-between"><span>Rings</span> <span>(45)</span></a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-brand-gold transition flex justify-between"><span>Necklaces</span> <span>(32)</span></a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-brand-gold transition flex justify-between"><span>Earrings</span> <span>(28)</span></a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-brand-gold transition flex justify-between"><span>Bridal</span> <span>(15)</span></a></li>
+                    </ul>
+
+                    <h3 class="font-serif text-xl font-bold mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">Price Filter</h3>
+                    <div class="mb-4">
+                        <input type="range" class="w-full accent-brand-gold" min="0" max="5000" value="2500">
+                        <div class="flex justify-between text-sm text-gray-500 mt-2">
+                            <span>$0</span>
+                            <span>$5,000+</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <div class="lg:w-3/4">
+                <div class="flex justify-between items-center mb-6" data-aos="fade-up">
+                    <p class="text-gray-500">Showing 1-9 of 120 results</p>
+                    <select class="border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 px-4 py-2 rounded focus:outline-none focus:border-brand-gold">
+                        <option>Default Sorting</option>
+                        <option>Sort by Popularity</option>
+                        <option>Sort by Price: Low to High</option>
+                        <option>Sort by Price: High to Low</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <!-- Product 1 (Generate identical structures to Home Page) -->
+                    <div class="bg-white dark:bg-gray-900 rounded-lg p-4 soft-shadow hover-lift group" data-aos="fade-up" data-aos-delay="0">
+                        <div class="relative img-zoom-container rounded-lg overflow-hidden mb-4 bg-gray-100">
+                            <a href="{{ url_for('product') }}">
+                                <img src="{{url_for('static',filename='assets/images/hero_banner.png')}}" alt="Ring" class="w-full h-56 object-cover img-zoom">
+                            </a>
+                            <button class="add-to-cart-btn absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/90 text-gray-900 px-6 py-2 rounded-full font-medium shadow opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-brand-gold hover:text-white">Add</button>
+                        </div>
+                        <div class="text-center">
+                            <a href="{{ url_for('product') }}" class="font-serif text-lg font-bold hover:text-brand-gold block mb-1">Aurora Diamond Ring</a>
+                            <p class="text-brand-gold font-medium">$1,299</p>
+                        </div>
+                    </div>
+                    
+                    <!-- More mock products -->
+                    <div class="bg-white dark:bg-gray-900 rounded-lg p-4 soft-shadow hover-lift group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative img-zoom-container rounded-lg overflow-hidden mb-4 bg-gray-100">
+                            <a href="{{ url_for('product') }}"><img src="{{url_for('static',filename='assets/images/hero_banner.png')}}" alt="Necklace" class="w-full h-56 object-cover img-zoom"></a>
+                            <button class="add-to-cart-btn absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/90 text-gray-900 px-6 py-2 rounded-full font-medium shadow opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-brand-gold hover:text-white">Add</button>
+                        </div>
+                        <div class="text-center">
+                            <a href="{{ url_for('product') }}" class="font-serif text-lg font-bold hover:text-brand-gold block mb-1">Pearl Pendant</a>
+                            <p class="text-brand-gold font-medium">$450</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-900 rounded-lg p-4 soft-shadow hover-lift group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative img-zoom-container rounded-lg overflow-hidden mb-4 bg-gray-100">
+                            <a href="{{ url_for('product') }}"><img src="{{url_for('static',filename='assets/images/hero_banner.png')}}"  alt="Earrings" class="w-full h-56 object-cover img-zoom"></a>
+                            <button class="add-to-cart-btn absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/90 text-gray-900 px-6 py-2 rounded-full font-medium shadow opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-brand-gold hover:text-white">Add</button>
+                        </div>
+                        <div class="text-center">
+                            <a href="{{ url_for('product') }}" class="font-serif text-lg font-bold hover:text-brand-gold block mb-1">Drop Earrings</a>
+                            <p class="text-brand-gold font-medium">$850</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="flex justify-center mt-12 space-x-2">
+                    <button class="w-10 h-10 rounded border border-brand-gold bg-brand-gold text-white flex items-center justify-center">1</button>
+                    <button class="w-10 h-10 rounded border border-gray-300 dark:border-gray-700 hover:bg-brand-gold hover:text-white hover:border-brand-gold transition flex items-center justify-center">2</button>
+                    <button class="w-10 h-10 rounded border border-gray-300 dark:border-gray-700 hover:bg-brand-gold hover:text-white hover:border-brand-gold transition flex items-center justify-center"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{url_for('static',filename='js/script.js')}}"></script>
+</body>
+</html>

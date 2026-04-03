@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Diamond Ring | Aura Jewelry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: { light: '#fdfbf7', pastel: '#fce4ec', gold: '#d4af37', beige: '#f5f5dc', dark: '#1a1a1a', gold_dark: '#b8962e' } } } } }
+    </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{url_for('static',filename='assets/css/style.css')}}">
+</head>
+<body class="bg-brand-light dark:bg-brand-dark text-gray-800 dark:text-gray-200 transition-colors duration-300">
+    
+    <!-- Navbar (Compact) -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="{{ url_for('index') }}" class="font-serif text-3xl font-bold">Aura<span class="text-brand-gold">.</span></a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="{{ url_for('index') }}" class="hover:text-brand-gold transition">Home</a>
+                    <a href="{{ url_for('shop') }}" class="hover:text-brand-gold transition border-b-2 border-brand-gold text-brand-gold">Shop</a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <button id="theme-toggle" class="hover:text-brand-gold"><i class="fas fa-moon"></i></button>
+                    <a href="{{ url_for('cart') }}" class="hover:text-brand-gold relative">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-badge hidden absolute -top-2 -right-2 bg-brand-gold text-white text-xs w-4 h-4 rounded-full text-center leading-none flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-12">
+                <!-- Gallery -->
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <div class="mb-4 rounded-xl overflow-hidden glass p-2 img-zoom-container">
+                        <img src="{{ url_for('static', filename='assets/images/hero_banner.png') }}" alt="Diamond Ring" class="w-full h-auto rounded-lg img-zoom" id="mainImage">
+                    </div>
+                    <div class="grid grid-cols-4 gap-4">
+                        <img src="{{ url_for('static', filename='assets/images/hero_banner.png') }}" class="w-full h-24 object-cover rounded cursor-pointer border-2 border-brand-gold">
+                        <img src="{{ url_for('static', filename='assets/images/hero_banner.png') }}" class="w-full h-24 object-cover rounded cursor-pointer opacity-70 hover:opacity-100 transition">
+                        <img src="{{ url_for('static', filename='assets/images/hero_banner.png') }}" class="w-full h-24 object-cover rounded cursor-pointer opacity-70 hover:opacity-100 transition">
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="md:w-1/2 flex flex-col justify-center" data-aos="fade-left">
+                    <span class="text-brand-gold tracking-widest text-sm uppercase mb-2">Rings</span>
+                    <h1 class="font-serif text-4xl md:text-5xl font-bold mb-4">Aurora Diamond Ring</h1>
+                    <div class="flex items-center space-x-2 mb-6 text-brand-gold">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="text-gray-500 text-sm ml-2">(12 Reviews)</span>
+                    </div>
+                    <p class="text-2xl font-medium mb-6">$1,299 <span class="text-sm text-gray-500 line-through ml-2">$1,500</span></p>
+                    <p class="text-gray-600 dark:text-gray-400 mb-8 font-light leading-relaxed">The Aurora Diamond Ring captures the pure essence of light. Handcrafted with an exquisite 1-carat brilliant-cut central diamond, set beautifully in 18k solid gold. Elevate your everyday style or make an unforgettable statement on your special day.</p>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Ring Size</label>
+                        <select class="w-full md:w-1/2 border border-gray-300 dark:border-gray-700 bg-transparent rounded p-3 focus:outline-none focus:border-brand-gold">
+                            <option>Select Size</option><option>US 5</option><option>US 6</option><option>US 7</option>
+                        </select>
+                    </div>
+
+                    <div class="flex space-x-4 mb-10 border-b border-gray-200 dark:border-gray-800 pb-10">
+                        <button class="add-to-cart-btn flex-1 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-medium py-3 rounded hover:bg-brand-gold dark:hover:bg-brand-gold hover:text-white transition shadow-lg">Add to Cart</button>
+                        <button class="w-12 h-12 bg-brand-pastel dark:bg-gray-800 rounded flex items-center justify-center text-gray-900 dark:text-white hover:text-brand-gold transition"><i class="far fa-heart text-xl"></i></button>
+                    </div>
+
+                    <div class="space-y-4 text-sm">
+                        <p><i class="fas fa-check text-brand-gold mr-3"></i>Free shipping on all orders</p>
+                        <p><i class="fas fa-check text-brand-gold mr-3"></i>30-day money-back guarantee</p>
+                        <p><i class="fas fa-check text-brand-gold mr-3"></i>Lifetime warranty on all diamonds</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

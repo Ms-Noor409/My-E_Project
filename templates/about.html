@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Aura Jewelry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: { light: '#fdfbf7', pastel: '#fce4ec', gold: '#d4af37', beige: '#f5f5dc', dark: '#1a1a1a', gold_dark: '#b8962e' } } } } }
+    </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{url_for('static',filename='assets/css/style.css')}}">
+</head>
+<body class="bg-brand-light dark:bg-brand-dark text-gray-800 dark:text-gray-200 transition-colors duration-300">
+    
+    <!-- Navbar (Compact) -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="{{ url_for('index') }}" class="font-serif text-3xl font-bold">Aura<span class="text-brand-gold">.</span></a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="{{ url_for('index') }}" class="hover:text-brand-gold transition">Home</a>
+                    <a href="{{ url_for('shop') }}" class="hover:text-brand-gold transition">Shop</a>
+                    <a href="{{ url_for('about') }}" class="text-brand-gold border-b-2 border-brand-gold transition">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="pt-32 pb-20 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-brand-pastel dark:bg-gray-800 opacity-20 -z-10"></div>
+        <h1 class="font-serif text-5xl md:text-6xl font-bold mb-4" data-aos="zoom-in">Our Story</h1>
+        <p class="text-gray-600 dark:text-gray-400 font-light max-w-xl mx-auto" data-aos="fade-up" data-aos-delay="100">Crafting luxury, embracing elegance, and capturing timeless moments since 1999.</p>
+    </header>
+
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 relative" data-aos="fade-right">
+                    <div class="absolute inset-0 bg-brand-gold transform translate-x-4 translate-y-4 rounded-lg -z-10 opacity-50"></div>
+                    <img src="{{ url_for('static', filename='assets/images/hero_banner.png') }}" class="rounded-lg shadow-xl" alt="Craftsmanship">
+                </div>
+                <div class="md:w-1/2 space-y-6" data-aos="fade-left">
+                    <h2 class="font-serif text-4xl font-bold text-gray-900 dark:text-white">A Legacy of <br><span class="text-brand-gold italic">Brilliance</span></h2>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed font-light text-lg">
+                        At Aura, we believe that every piece of jewelry holds a special story. From our humble beginnings in Paris to a globally recognized luxury brand, our mission remains unchanged: to empower women through elegant, handcrafted art.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed font-light text-lg">
+                        We use only ethically sourced diamonds, sustainable gold, and master craftsmanship. Experience the fusion of modern aesthetics with classic heritage.
+                    </p>
+                    <div class="pt-6">
+                        <img src="{{ url_for('static', filename='assets/images/hero_banner.png') }}" alt="Signature" class="h-12 dark:invert opacity-70">
+                        <p class="mt-2 text-sm font-medium uppercase tracking-widest text-brand-gold">Founder & Head Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

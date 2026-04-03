@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Jewelry | Elegant & Modern Luxury</title>
+    <meta name="description" content="Discover stunning, high-quality jewelry collections for women. Premium rings, necklaces, and earrings.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#fdfbf7', pastel: '#fce4ec', gold: '#d4af37', beige: '#f5f5dc', dark: '#1a1a1a', gold_dark: '#b8962e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{url_for('static',filename='assets/css/style.css')}}">
+</head>
+<body class="bg-brand-light dark:bg-brand-dark text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="{{ url_for('index') }}" class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Aura<span class="text-brand-gold">.</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="{{ url_for('index') }}" class="text-brand-gold transition duration-300 font-medium">Home</a>
+                    <a href="{{ url_for('shop') }}" class="text-gray-800 dark:text-gray-200 hover:text-brand-gold transition duration-300 font-medium">Shop</a>
+                    <a href="{{ url_for('about') }}" class="text-gray-800 dark:text-gray-200 hover:text-brand-gold transition duration-300 font-medium">About</a>
+                    <a href="{{ url_for('contact') }}" class="text-gray-800 dark:text-gray-200 hover:text-brand-gold transition duration-300 font-medium">Contact</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <button id="theme-toggle" class="text-xl text-gray-800 dark:text-gray-200 hover:text-brand-gold transition"><i class="fas fa-moon"></i></button>
+                    <a href="{{ url_for('cart') }}" class="text-xl text-gray-800 dark:text-gray-200 hover:text-brand-gold transition relative group">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-badge hidden absolute -top-2 -right-2 bg-brand-gold text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                    </a>
+                </div>
+                <div class="md:hidden flex items-center space-x-4">
+                     <button id="theme-toggle-mobile" class="text-xl text-gray-800 dark:text-gray-200"><i class="fas fa-moon"></i></button>
+                    <button id="mobile-menu-btn" class="text-gray-800 dark:text-gray-200 text-2xl focus:outline-none"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-gray-200 dark:border-gray-800 absolute w-full left-0 top-20">
+            <div class="px-2 pt-2 pb-5 space-y-1 sm:px-3 text-center">
+                <a href="{{ url_for('index') }}" class="block px-3 py-2 text-base font-medium text-brand-gold">Home</a>
+                <a href="{{ url_for('shop') }}" class="block px-3 py-2 text-base font-medium text-gray-800 dark:text-gray-200 hover:text-brand-gold">Shop</a>
+                <a href="{{ url_for('about') }}" class="block px-3 py-2 text-base font-medium text-gray-800 dark:text-gray-200 hover:text-brand-gold">About</a>
+                <a href="{{ url_for('contact') }}" class="block px-3 py-2 text-base font-medium text-gray-800 dark:text-gray-200 hover:text-brand-gold">Contact</a>
+                <a href="{{ url_for('cart') }}" class="inline-block mt-4 px-3 py-2 text-xl text-gray-800 dark:text-gray-200 hover:text-brand-gold"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="{{url_for('static',filename='assets/images/1744004305430.png')}}" alt="Luxurious jewelry model" class="w-full h-full object-cover object-center transform scale-105 transition-transform duration-[10s] hover:scale-100">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+        </div>
+        <div class="relative z-10 text-center px-4 w-full max-w-5xl mx-auto md:text-left flex flex-col md:items-start" data-aos="fade-up" data-aos-duration="1200">
+            <span class="uppercase tracking-[0.3em] text-brand-beige mb-4 block text-sm font-semibold">The New Collection</span>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                Timeless<br><span class="text-brand-gold italic">Elegance</span>
+            </h1>
+            <p class="text-gray-200 text-lg md:text-xl mb-10 max-w-lg font-light drop-shadow">Discover the future of luxury jewelry. Handcrafted perfection that elevates your everyday aura.</p>
+            <div class="flex space-x-4">
+                <a href="{{ url_for('shop') }}" class="px-8 py-4 bg-brand-gold text-white font-medium hover:bg-white hover:text-brand-gold transition duration-300 rounded-sm tracking-wider uppercase text-sm shadow-lg">Shop Now</a>
+                <a href="#collections" class="px-8 py-4 bg-transparent border border-white text-white font-medium hover:bg-white/10 transition duration-300 rounded-sm tracking-wider uppercase text-sm glass">Explore</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Categories Section -->
+    <section id="collections" class="py-24 bg-white dark:bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">Shop by Category</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Category 1 -->
+                <a href="{{ url_for('shop') }}" class="group relative overflow-hidden rounded-lg hover-lift h-96 block" data-aos="fade-up" data-aos-delay="100">
+                    <img src="{{url_for('static',filename='assets/images/51hv34go7DL.jpg')}}" alt="Rings" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <h3 class="font-serif text-3xl text-white font-medium mb-2">Rings</h3>
+                        <span class="text-brand-gold font-medium group-hover:underline flex items-center gap-2">Discover <i class="fas fa-arrow-right text-xs"></i></span>
+                    </div>
+                </a>
+                <!-- Category 2 -->
+                <a href="{{ url_for('shop') }}" class="group relative overflow-hidden rounded-lg hover-lift h-96 block" data-aos="fade-up" data-aos-delay="200">
+                    <img src="{{url_for('static',filename='assets/images/luxury-diamond-necklace-shining-on-dark-background-with-bokeh-effect-photo.jpg')}}" alt="Necklaces" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <h3 class="font-serif text-3xl text-white font-medium mb-2">Necklaces</h3>
+                        <span class="text-brand-gold font-medium group-hover:underline flex items-center gap-2">Discover <i class="fas fa-arrow-right text-xs"></i></span>
+                    </div>
+                </a>
+                <!-- Category 3 -->
+                <a href="{{ url_for('shop') }}" class="group relative overflow-hidden rounded-lg hover-lift h-96 block" data-aos="fade-up" data-aos-delay="300">
+                    <img src="{{url_for('static',filename='assets/images/il_fullxfull.3750019703_3blz.webp')}}" alt="Earrings" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <h3 class="font-serif text-3xl text-white font-medium mb-2">Earrings</h3>
+                        <span class="text-brand-gold font-medium group-hover:underline flex items-center gap-2">Discover <i class="fas fa-arrow-right text-xs"></i></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotional Banner -->
+    <section class="py-20 relative bg-brand-pastel dark:bg-gray-800 group overflow-hidden">
+        <div class="absolute -right-20 -top-40 w-96 h-96 bg-brand-gold rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                <h3 class="text-brand-gold font-bold tracking-widest uppercase mb-2">Special Offer</h3>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">Bridal Collection<br>Up to 20% Off</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-8 max-w-md">Make your special day unforgettable with our handpicked elegant bridal jewelry suite with beautiful diamond gradients.</p>
+                <a href="{{ url_for('shop') }}" class="px-8 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-medium hover:bg-brand-gold dark:hover:bg-brand-gold hover:text-white transition duration-300 rounded-sm shadow-lg inline-block">View Collection</a>
+            </div>
+            <div class="md:w-1/2 relative" data-aos="fade-left">
+                <div class="absolute inset-0 bg-brand-beige rounded-full transform -rotate-12 scale-110 opacity-50 z-0"></div>
+                <img src="{{url_for('static',filename='assets/images/istockphoto-1493933474-640x640.jpg')}}" alt="Bridal Jewelry" class="relative z-10 rounded-tr-[100px] rounded-bl-[100px] shadow-2xl transition duration-500 group-hover:scale-105">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-24 bg-brand-light dark:bg-brand-dark">
+        9 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12" data-aos="fade-up">
+                <div>
+                    <h2 class="font-serif text-4xl font-bold text-gray-900 dark:text-white mb-2">Featured Pieces</h2>
+                    <p class="text-gray-600 dark:text-gray-400">Hand-selected favorites for the modern woman</p>
+                </div>
+                <a href="{{ url_for('shop') }}" class="hidden md:inline-block text-gray-900 dark:text-white border-b-2 border-brand-gold hover:text-brand-gold transition pb-1">View All</a>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-white dark:bg-gray-900 rounded-lg p-4 soft-shadow hover-lift group" data-aos="fade-up" data-aos-delay="50">
+                    <div class="relative img-zoom-container rounded-lg overflow-hidden mb-4 bg-gray-100">
+                        <a href="{{ url_for('product') }}">
+                            <img src="{{url_for('static',filename='assets/images/71H8zpG2i2L._AC_UF350,350_QL80_.jpg')}}" alt="Crystal Necklace" class="w-full h-64 object-cover img-zoom">
+                        </a>
+                        <button class="add-to-cart-btn absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/90 text-gray-900 px-6 py-2 rounded-full font-medium shadow opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-brand-gold hover:text-white pointer-events-none group-hover:pointer-events-auto">Add to Cart</button>
+                    </div>
+                    <div class="text-center">
+                        <a href="{{ url_for('product') }}" class="font-serif text-lg font-bold text-gray-900 dark:text-white hover:text-brand-gold block mb-1">Aurora Diamond Ring</a>
+                        <div class="flex justify-center text-brand-gold text-sm mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 font-medium">$1,299</p>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white dark:bg-gray-900 rounded-lg p-4 soft-shadow hover-lift group" data-aos="fade-up" data-aos-delay="150">
+                    <div class="relative img-zoom-container rounded-lg overflow-hidden mb-4 bg-gray-100">
+                        <a href="{{ url_for('product') }}">
+                            <img src="{{url_for('static',filename='assets/images/wmremove-transformed_14.webp')}}" alt="Gold Earrings" class="w-full h-64 object-cover img-zoom">
+                        </a>
+                        <span class="absolute top-2 left-2 bg-brand-gold text-white text-xs px-2 py-1 rounded">New</span>
+                        <button class="add-to-cart-btn absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/90 text-gray-900 px-6 py-2 rounded-full font-medium shadow opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-brand-gold hover:text-white pointer-events-none group-hover:pointer-events-auto">Add to Cart</button>
+                    </div>
+                    <div class="text-center">
+                        <a href="{{ url_for('product') }}" class="font-serif text-lg font-bold text-gray-900 dark:text-white hover:text-brand-gold block mb-1">Celestial Drop Earrings</a>
+                        <div class="flex justify-center text-brand-gold text-sm mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 font-medium">$850</p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white dark:bg-gray-900 rounded-lg p-4 soft-shadow hover-lift group" data-aos="fade-up" data-aos-delay="250">
+                    <div class="relative img-zoom-container rounded-lg overflow-hidden mb-4 bg-gray-100">
+                        <a href="{{ url_for('product') }}">
+                            <img src="{{url_for('static',filename='assets/images/freshwater-pearl-diamond-necklace-9ct-white-gold-gear-jewellers-256.webp')}}" alt="Pearl Necklace" class="w-full h-64 object-cover img-zoom">
+                        </a>
+                        <button class="add-to-cart-btn absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/90 text-gray-900 px-6 py-2 rounded-full font-medium shadow opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-brand-gold hover:text-white pointer-events-none group-hover:pointer-events-auto">Add to Cart</button>
+                    </div>
+                    <div class="text-center">
+                        <a href="{{ url_for('product') }}" class="font-serif text-lg font-bold text-gray-900 dark:text-white hover:text-brand-gold block mb-1">Classic Pearl Pendant</a>
+                        <div class="flex justify-center text-brand-gold text-sm mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 font-medium">$450</p>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="bg-white dark:bg-gray-900 rounded-lg p-4 soft-shadow hover-lift group" data-aos="fade-up" data-aos-delay="350">
+                    <div class="relative img-zoom-container rounded-lg overflow-hidden mb-4 bg-gray-100">
+                        <a href="{{ url_for('product') }}">
+                            <img src="{{url_for('static',filename='assets/images/jsusanto._diamond_tennis_bracelet_on_satin_navy_background_--_71ce8e87-3d79-4848-9792-a0b7e7c41865_0.webp')}}" alt="Silver Bracelet" class="w-full h-64 object-cover img-zoom">
+                        </a>
+                        <button class="add-to-cart-btn absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/90 text-gray-900 px-6 py-2 rounded-full font-medium shadow opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-brand-gold hover:text-white pointer-events-none group-hover:pointer-events-auto">Add to Cart</button>
+                    </div>
+                    <div class="text-center">
+                        <a href="{{ url_for('product') }}" class="font-serif text-lg font-bold text-gray-900 dark:text-white hover:text-brand-gold block mb-1">Eternity Tennis Bracelet</a>
+                        <div class="flex justify-center text-brand-gold text-sm mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 font-medium">$2,100</p>
+                    </div>
+                </div>
+            </div>
+         </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1541818167825-e01d36d24fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')] bg-fixed opacity-5"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="font-serif text-4xl font-bold text-gray-900 dark:text-white mb-12" data-aos="fade-up">Loved by Our Clients</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-xl soft-shadow" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-brand-gold text-2xl mb-4"><i class="fas fa-quote-left"></i></div>
+                    <p class="text-gray-600 dark:text-gray-300 italic mb-6">"The craftsmanship is beyond exceptional. My diamond ring catches the light beautifully, and I receive compliments daily!"</p>
+                    <div class="flex items-center justify-center">
+                        <img src="{{url_for('static',filename='assets/images/hero_banner.png')}}" alt="Client" class="w-12 h-12 rounded-full mr-4 border-2 border-brand-gold">
+                        <div class="text-left">
+                            <h4 class="font-bold text-gray-900 dark:text-white">Sarah Jenkins</h4>
+                            <span class="text-xs text-gray-500">New York, USA</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-xl soft-shadow scale-105" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-brand-gold text-2xl mb-4"><i class="fas fa-quote-left"></i></div>
+                    <p class="text-gray-600 dark:text-gray-300 italic mb-6">"Purchased the bridal set for my wedding. The packaging, the presentation, and the jewelry itself made me feel like royalty."</p>
+                    <div class="flex items-center justify-center">
+                        <img src="{{url_for('static',filename='assets/images/hero_banner.png')}}" alt="Client" class="w-12 h-12 rounded-full mr-4 border-2 border-brand-gold">
+                        <div class="text-left">
+                            <h4 class="font-bold text-gray-900 dark:text-white">Elena Rossi</h4>
+                            <span class="text-xs text-gray-500">Milan, Italy</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-xl soft-shadow" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-brand-gold text-2xl mb-4"><i class="fas fa-quote-left"></i></div>
+                    <p class="text-gray-600 dark:text-gray-300 italic mb-6">"Fast shipping and incredible customer service. The pearl pendant is a timeless piece that goes with everything."</p>
+                    <div class="flex items-center justify-center">
+                        <img src="{{url_for('static',filename='assets/images/hero_banner.png')}}" alt="Client" class="w-12 h-12 rounded-full mr-4 border-2 border-brand-gold">
+                        <div class="text-left">
+                            <h4 class="font-bold text-gray-900 dark:text-white">Mia Wong</h4>
+                            <span class="text-xs text-gray-500">Toronto, Canada</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1" data-aos="fade-up">
+                    <a href="{{ url_for('index') }}" class="font-serif text-3xl font-bold text-gray-900 dark:text-white mb-6 inline-block">
+                        Aura<span class="text-brand-gold">.</span>
+                    </a>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 font-light">Elegance in every detail. Discover premium jewelry that speaks to your soul, crafted perfectly for modern women.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-pastel flex items-center justify-center text-gray-800 hover:bg-brand-gold hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-pastel flex items-center justify-center text-gray-800 hover:bg-brand-gold hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-pastel flex items-center justify-center text-gray-800 hover:bg-brand-gold hover:text-white transition"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-span-1" data-aos="fade-up" data-aos-delay="100">
+                    <h4 class="font-serif text-xl font-bold text-gray-900 dark:text-white mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="{{ url_for('shop') }}" class="text-gray-600 dark:text-gray-400 hover:text-brand-gold transition">Shop All</a></li>
+                        <li><a href="{{ url_for('about') }}" class="text-gray-600 dark:text-gray-400 hover:text-brand-gold transition">Our Story</a></li>
+                        <li><a href="{{ url_for('contact') }}" class="text-gray-600 dark:text-gray-400 hover:text-brand-gold transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-brand-gold transition">Shipping & Returns</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-span-1" data-aos="fade-up" data-aos-delay="200">
+                    <h4 class="font-serif text-xl font-bold text-gray-900 dark:text-white mb-6">Categories</h4>
+                    <ul class="space-y-3">
+                        <li><a href="{{ url_for('shop') }}" class="text-gray-600 dark:text-gray-400 hover:text-brand-gold transition">Engagement Rings</a></li>
+                        <li><a href="{{ url_for('shop') }}" class="text-gray-600 dark:text-gray-400 hover:text-brand-gold transition">Fine Necklaces</a></li>
+                        <li><a href="{{ url_for('shop') }}" class="text-gray-600 dark:text-gray-400 hover:text-brand-gold transition">Elegant Earrings</a></li>
+                        <li><a href="{{ url_for('shop') }}" class="text-gray-600 dark:text-gray-400 hover:text-brand-gold transition">Bridal Sets</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-span-1" data-aos="fade-up" data-aos-delay="300">
+                    <h4 class="font-serif text-xl font-bold text-gray-900 dark:text-white mb-6">Newsletter</h4>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4 text-sm">Subscribe to receive updates, access to exclusive deals, and more.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Enter your email" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 bg-transparent text-gray-900 dark:text-white focus:outline-none focus:border-brand-gold transition">
+                        <button type="submit" class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-4 py-2 hover:bg-brand-gold dark:hover:bg-brand-gold hover:text-white transition"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-800 pt-8 text-center flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 font-light">
+                <p>&copy; 2026 Aura Jewelry. All rights reserved.</p>
+                <div class="mt-4 md:mt-0 flex space-x-4">
+                    <img src="{{url_for('static',filename='assets/images/hero_banner.png')}}" alt="PayPal" class="h-5 opacity-50 grayscale hover:grayscale-0 transition">
+                    <img src="{{url_for('static',filename='assets/images/hero_banner.png')}}" alt="Mastercard" class="h-5 opacity-50 grayscale hover:grayscale-0 transition">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{url_for('static',filename='js/script.js')}}"></script>
+</body>
+</html>
